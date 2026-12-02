@@ -34,6 +34,11 @@
 	--terminal-accent-hover: color-mix(in srgb, #000 80%, #fff);
 	--terminal-selection-bg: #ffff00;
 	--terminal-selection-fg: #000;
+
+	--diff-add-bg: color-mix(in srgb, #40a02b 12%, transparent);
+	--diff-remove-bg: color-mix(in srgb, #d20f39 12%, transparent);
+	--diff-add-accent: #40a02b;
+	--diff-remove-accent: #d20f39;
 }
 
 [data-theme='dark'] {
@@ -52,6 +57,11 @@
 	--terminal-accent-hover: color-mix(in srgb, #fff 80%, #000);
 	--terminal-selection-bg: #ffff00;
 	--terminal-selection-fg: #000;
+
+	--diff-add-bg: color-mix(in srgb, #a6e3a1 16%, transparent);
+	--diff-remove-bg: color-mix(in srgb, #f38ba8 16%, transparent);
+	--diff-add-accent: #a6e3a1;
+	--diff-remove-accent: #f38ba8;
 }
 
 /* ── Override PicoCSS design tokens ── */
@@ -257,6 +267,48 @@ pre code {
 	font-style: var(--shiki-dark-font-style) !important;
 	font-weight: var(--shiki-dark-font-weight) !important;
 	text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+/* ── Diff blocks (added/removed lines from the Shiki diff transformer) ── */
+pre.shiki.has-diff .line.diff {
+	display: inline-block;
+	/* Grow with long lines so the tint covers horizontally scrolled content,
+	   but never be narrower than the visible width. */
+	min-width: 100%;
+}
+
+pre.shiki.has-diff .line.diff.add {
+	background-color: var(--diff-add-bg) !important;
+}
+
+pre.shiki.has-diff .line.diff.remove {
+	background-color: var(--diff-remove-bg) !important;
+}
+
+pre.shiki.has-diff .line.diff.meta {
+	color: var(--terminal-fg3) !important;
+}
+
+pre.shiki.has-diff .diff-marker {
+	display: inline-block;
+	width: 1ch;
+	user-select: none;
+}
+
+pre.shiki.has-diff .line.diff.add .diff-marker {
+	color: var(--diff-add-accent) !important;
+}
+
+pre.shiki.has-diff .line.diff.remove .diff-marker {
+	color: var(--diff-remove-accent) !important;
+}
+
+/* The dark-mode rule above paints every `.shiki span` with an opaque
+   `--shiki-dark-bg` background. Undo that for the token spans inside added and
+   removed lines so the line tint underneath is visible. */
+[data-theme='dark'] pre.shiki.has-diff .line.diff.add span,
+[data-theme='dark'] pre.shiki.has-diff .line.diff.remove span {
+	background-color: transparent !important;
 }
 
 /* ── Table: monospace ASCII feel ── */
