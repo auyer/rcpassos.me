@@ -12,7 +12,7 @@ const THEMES = {
 
 // Every non-`text` language used by a fence in `posts/`. Add to this list when a
 // document starts using another one.
-const LANGUAGES = ['bash', 'c', 'go', 'python', 'yaml', 'xml', 'diff'];
+const LANGUAGES = ['bash', 'c', 'cpp', 'go', 'python', 'yaml', 'xml', 'diff'];
 
 const shiki = await createHighlighter({
 	themes: Object.values(THEMES),
@@ -30,6 +30,11 @@ const DIFF_FENCES = new Set(['diff', 'git', 'patch']);
 const EXT_LANG = {
 	c: 'c',
 	h: 'c',
+	cc: 'cpp',
+	cpp: 'cpp',
+	cxx: 'cpp',
+	hpp: 'cpp',
+	hh: 'cpp',
 	go: 'go',
 	py: 'python',
 	yml: 'yaml',
