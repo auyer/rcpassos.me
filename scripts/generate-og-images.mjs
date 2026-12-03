@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { basename, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { renderOgImage } from '../src/lib/og-image.js';
+import { copyRelativeOgImage, isRelativeOgImage } from '../src/lib/og-image-assets.js';
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url));
 const postsDir = join(rootDir, 'posts');
@@ -78,6 +79,7 @@ async function main() {
 
 	let generated = 0;
 	let pagesGenerated = 0;
+	let copied = 0;
 	const skipped = [];
 
 	/** @type {Promise<void>[]} */
@@ -96,8 +98,24 @@ async function main() {
 			continue;
 		}
 		if (typeof ogImage === 'string' && ogImage.trim() !== '') {
-			skipped.push(`${slug} (custom asset)`);
-			continue;
+			// A value relative to the post's own directory (e.g. `./wii-remote.png`)
+			// is copied next to the generated cards so it is served from the site.
+			if (isRelativeOgImage(ogImage)) {
+				const sourceName = basename(ogImage.trim());
+				if (copyRelativeOgImage(ogImage, slug, fullPath, ogDir)) {
+					copied += 1;
+					console.log(`copied og/${slug}/${sourceName}`);
+					skipped.push(`${slug} (custom asset: og/${slug}/${sourceName})`);
+					continue;
+				}
+				console.warn(
+					`[og] ${slug}: ogImage "${ogImage.trim()}" not found next to the post, generating the default card`
+				);
+			} else {
+				// Root-relative or remote URL: already served, nothing to copy.
+				skipped.push(`${slug} (custom asset)`);
+				continue;
+			}
 		}
 
 		// Fall back to the first `# ` heading or the slug when title is missing.
@@ -140,7 +158,9 @@ async function main() {
 		}
 	}
 
-	console.log(`\ngenerated ${generated} posts, ${pagesGenerated} pages, skipped ${skipped.length}`);
+	console.log(
+		`\ngenerated ${generated} posts, ${pagesGenerated} pages, copied ${copied} custom assets, skipped ${skipped.length}`
+	);
 	for (const reason of skipped) console.log(`  skipped: ${reason}`);
 
 	if (process.exitCode) {

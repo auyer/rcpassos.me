@@ -14,14 +14,22 @@
 
 	// generated open-graph image for sharing on social media.
 	// By default the image is generated at build time to `static/og/<slug>.png`.
-	// Set `ogImage` in a post's frontmatter to a static asset path to override it
-	// (e.g. ogImage: /logos/my-icon.svg, served from static/), or to `false` to
-	// disable the og/twitter image meta tags entirely.
+	// Set `ogImage` in a post's frontmatter to override it:
+	// - a path relative to the post's own directory (e.g. ogImage: ./hero.png) is
+	//   copied to `static/og/<slug>/` at build time, which posts.js already
+	//   normalized to `/og/<slug>/hero.png`
+	// - a root-relative path (e.g. ogImage: /logos/my-icon.svg, served from
+	//   static/) is used as-is
+	// - an absolute URL is used as-is
+	// - `false` disables the og/twitter image meta tags entirely
+	const isRemoteUrl = /^(?:https?:)?\/\//i;
 	const ogImage =
 		data.post.ogImage === false
 			? undefined
 			: data.post.ogImage
-				? `${website}${data.post.ogImage}`
+				? isRemoteUrl.test(data.post.ogImage)
+					? data.post.ogImage
+					: `${website}${data.post.ogImage}`
 				: `${website}/og/${data.post.slug}.png`;
 
 	const url = `${website}/${data.post.slug}`;

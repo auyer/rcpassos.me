@@ -4,6 +4,7 @@ import { parse } from 'node-html-parser';
 import readingTime from 'reading-time/lib/reading-time.js';
 import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
+import { resolveOgImage } from '#lib/og-image-assets.js';
 
 // we require some server-side APIs to parse all metadata
 if (browser) {
@@ -50,17 +51,27 @@ export const posts = Object.entries(globResult)
 			})
 		);
 
+		// generate the slug from the file path
+		const slug = /** @type {string} */ (
+			filepath
+				.replace(/(\/index)?\.md/, '')
+				.split('/')
+				.pop()
+		);
+
 		return {
 			...post.metadata,
 
 			// table of contents data for this post
 			headings,
 
-			// generate the slug from the file path
-			slug: filepath
-				.replace(/(\/index)?\.md/, '')
-				.split('/')
-				.pop(),
+			slug,
+
+			// normalize the `ogImage` override: a path relative to the post's own
+			// directory is copied to `static/og/<slug>/` at build time and becomes
+			// `/og/<slug>/<basename>`. Missing relative files fall back to the
+			// generated `/og/<slug>.png` card (`undefined` here).
+			ogImage: resolveOgImage(post.metadata?.ogImage, slug, filepath.replace(/^\//, '')),
 
 			// whether or not this file is `my-post.md` or `my-post/index.md`
 			// (needed to do correct dynamic import in posts/[slug].svelte)
