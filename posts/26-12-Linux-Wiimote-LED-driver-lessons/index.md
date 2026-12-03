@@ -1,6 +1,7 @@
 ---
 title: Having Fun with the Wiimote Linux Driver, and Lessons Learned
 date: 2026-12-01
+ogImage: './wiimote.png'
 ---
 
 I was testing how my Nintendo Wii remotes behave on Linux, and noticed only the first LED would turn on after each controller connected.
