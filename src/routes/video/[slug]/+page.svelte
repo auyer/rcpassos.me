@@ -1,5 +1,6 @@
 <script>
-	import { website, name, bio, avatar_avif } from '#lib/info.js';
+	import { name, bio, avatar_avif } from '#lib/info.js';
+	import { absoluteUrl, siteOrigin } from '#lib/site-url.js';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import Video from '#lib/components/Video.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
@@ -9,9 +10,9 @@
 	/** @type {import('./$types').PageData} */
 	export let data;
 
-	const ogImage = data.video.coverImage ?? '';
+	const ogImage = data.video.coverImage ? absoluteUrl(data.video.coverImage) : '';
 
-	const url = `${website}/video/${data.video.slug}`;
+	const url = absoluteUrl(`/video/${data.video.slug}`);
 
 	let canGoBack = false;
 	afterNavigate(({ from }) => {
@@ -43,7 +44,7 @@
 	<meta property="og:image" content={ogImage} />
 
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content={website} />
+	<meta property="twitter:domain" content={siteOrigin()} />
 	<meta property="twitter:url" content={url} />
 	<meta name="twitter:title" content={data.video.title} />
 	<meta name="twitter:description" content={data.video.description} />

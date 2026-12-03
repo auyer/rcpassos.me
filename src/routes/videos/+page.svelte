@@ -1,5 +1,6 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
+	import { absoluteUrl } from '#lib/site-url.js';
 	import Seo from '#lib/components/Seo.svelte';
 
 	/** @type {import('./$types').PageData} */
@@ -13,8 +14,8 @@
 <Seo
 	title={`${name} | Videos`}
 	description="Videos by Rafael Passos."
-	url={`${website}/videos`}
-	image={`${website}/og/pages/videos.png`}
+	url={absoluteUrl('/videos')}
+	image={absoluteUrl('/og/pages/videos.png')}
 />
 
 <div class="videos-container">

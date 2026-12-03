@@ -1,5 +1,6 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
+	import { absoluteUrl } from '#lib/site-url.js';
 	import Seo from '#lib/components/Seo.svelte';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import ArrowRightIcon from '#lib/components/ArrowRightIcon.svelte';
@@ -18,8 +19,8 @@
 <Seo
 	title={`${name} | Posts`}
 	description="Blog posts by Rafael Passos."
-	url={`${website}/posts`}
-	image={`${website}/og/pages/posts.png`}
+	url={absoluteUrl('/posts')}
+	image={absoluteUrl('/og/pages/posts.png')}
 />
 
 <container class="posts-container">

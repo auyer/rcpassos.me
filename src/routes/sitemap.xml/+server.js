@@ -1,17 +1,24 @@
 import { posts } from '#lib/data/posts.js';
-import { website } from '#lib/info.js';
+import { resolveOrigin } from '#lib/site-url.js';
 
 export const prerender = true;
 
 // make sure this matches your post route
-/** @param {string} slug */
-const getPostUrl = (slug) => `${website}/post/${slug}`;
+/** @param {string} origin @param {string} slug */
+const getPostUrl = (origin, slug) => `${origin}/post/${slug}`;
 
-export async function GET({ setHeaders }) {
+/**
+ * @type {import('@sveltejs/kit').RequestHandler}
+ */
+export async function GET({ url, setHeaders }) {
 	setHeaders({
 		'Cache-Control': `max-age=0, s-max-age=600`,
 		'Content-Type': 'application/xml'
 	});
+
+	// Follows the request host in dev/preview, and `paths.origin` while
+	// prerendering the static build.
+	const origin = resolveOrigin(url.origin);
 
 	const xml = `<?xml version="1.0" encoding="UTF-8" ?>
     <urlset
@@ -23,14 +30,14 @@ export async function GET({ setHeaders }) {
       xmlns:video="https://www.google.com/schemas/sitemap-video/1.1"
     >
       <url>
-        <loc>${website}</loc>
+        <loc>${origin}</loc>
         <priority>1.0</priority>
       </url>
 
       ${posts
 				.map(
 					(post) => `<url>
-            <loc>${getPostUrl(post.slug ?? '')}</loc>
+            <loc>${getPostUrl(origin, post.slug ?? '')}</loc>
             <lastmod
               >${
 								post.updated

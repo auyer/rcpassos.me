@@ -1,7 +1,7 @@
 <script lang="js">
 	import HomelabGraph from '#lib/components/HomelabGraph.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { website } from '#lib/info.js';
+	import { absoluteUrl } from '#lib/site-url.js';
 
 	import homelabPhotoUrl from './homelab.avif?url';
 </script>
@@ -14,8 +14,8 @@
 <Seo
 	title="Homelab Docs"
 	description="Interactive visualization of my home lab infrastructure."
-	url={`${website}/home-lab`}
-	image={`${website}/og/pages/home-lab.png`}
+	url={absoluteUrl('/home-lab')}
+	image={absoluteUrl('/og/pages/home-lab.png')}
 />
 
 <div class="homelab-page">

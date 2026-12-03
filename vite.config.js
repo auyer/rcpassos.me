@@ -11,6 +11,14 @@ export default defineConfig({
 		// before sveltekit() and the `.md`/`.svx` extensions no longer belong on it.
 		mdsvex(mdsvexConfig),
 		sveltekit({
+			// Canonical origin for absolute URLs in prerendered HTML (og:url,
+			// og:image, feeds, sitemap) and the CSRF trusted origin. SvelteKit uses
+			// this as `url.origin` while prerendering; at request time (including
+			// `vite dev`) the real request origin wins, so localhost stays localhost.
+			// Override per deploy with PUBLIC_SITE_URL.
+			paths: {
+				origin: process.env.PUBLIC_SITE_URL ?? 'https://rcpassos.me'
+			},
 			preprocess: [
 				sveltePreprocess({
 					scss: true,

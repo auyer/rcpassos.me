@@ -1,5 +1,6 @@
 <script>
-	import { name, debian, github, gitlab, codeberg, website } from '#lib/info.js';
+	import { name, debian, github, gitlab, codeberg } from '#lib/info.js';
+	import { absoluteUrl } from '#lib/site-url.js';
 	import Seo from '#lib/components/Seo.svelte';
 	import ProjectList from '#lib/components/ProjectList.svelte';
 
@@ -13,8 +14,8 @@
 <Seo
 	title={`${name} | Personal Projects`}
 	description="Personal projects by Rafael Passos."
-	url={`${website}/projects`}
-	image={`${website}/og/pages/projects.png`}
+	url={absoluteUrl('/projects')}
+	image={absoluteUrl('/og/pages/projects.png')}
 />
 
 <container class="projects-container">

@@ -1,5 +1,6 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
+	import { absoluteUrl } from '#lib/site-url.js';
 	import Seo from '#lib/components/Seo.svelte';
 	import OrcidBadge from '#lib/components/OrcidBadge.svelte';
 	import PaperList from '#lib/components/PaperList.svelte';
@@ -15,8 +16,8 @@
 <Seo
 	title={`${name} | Research`}
 	description="My academic contributions and research."
-	url={`${website}/research`}
-	image={`${website}/og/pages/research.png`}
+	url={absoluteUrl('/research')}
+	image={absoluteUrl('/og/pages/research.png')}
 />
 
 <container class="research-container">

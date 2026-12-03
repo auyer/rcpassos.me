@@ -1,27 +1,32 @@
 import { posts } from '#lib/data/posts.js';
-import { name, website } from '#lib/info.js';
+import { name } from '#lib/info.js';
+import { resolveOrigin } from '#lib/site-url.js';
 
 export const prerender = true;
 
 const websiteDescription = `${name}'s blog`;
-const postUrl = `${website}/post`;
 
 /**
  * @type {import('@sveltejs/kit').RequestHandler}
  */
-export async function GET({ setHeaders }) {
+export async function GET({ url, setHeaders }) {
 	setHeaders({
 		'Cache-Control': `max-age=0, s-max-age=600`,
 		'Content-Type': 'application/rss+xml'
 	});
 
+	// Follows the request host in dev/preview, and `paths.origin` while
+	// prerendering the static build.
+	const origin = resolveOrigin(url.origin);
+	const postUrl = `${origin}/post`;
+
 	const xml = `<?xml version="1.0"?>
 <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
       <channel>
         <title>${name}</title>
-        <link>${website}</link>
+        <link>${origin}</link>
         <description>${websiteDescription}</description>
-        <atom:link href="${website}/rss.xml" rel="self" type="application/rss+xml" />
+        <atom:link href="${origin}/rss.xml" rel="self" type="application/rss+xml" />
         ${posts
 					.map(
 						(post) =>

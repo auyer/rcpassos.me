@@ -1,5 +1,6 @@
 <script>
-	import { website, name, bio, avatar_avif } from '#lib/info.js';
+	import { name, bio, avatar_avif } from '#lib/info.js';
+	import { absoluteUrl, siteOrigin } from '#lib/site-url.js';
 	import ToC from '#lib/components/ToC.svelte';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
@@ -22,17 +23,14 @@
 	//   static/) is used as-is
 	// - an absolute URL is used as-is
 	// - `false` disables the og/twitter image meta tags entirely
-	const isRemoteUrl = /^(?:https?:)?\/\//i;
+	// `absoluteUrl` anchors root-relative paths to the origin the page is served
+	// from (localhost in dev, `paths.origin` in the prerendered build).
 	const ogImage =
 		data.post.ogImage === false
 			? undefined
-			: data.post.ogImage
-				? isRemoteUrl.test(data.post.ogImage)
-					? data.post.ogImage
-					: `${website}${data.post.ogImage}`
-				: `${website}/og/${data.post.slug}.png`;
+			: absoluteUrl(data.post.ogImage || `/og/${data.post.slug}.png`);
 
-	const url = `${website}/${data.post.slug}`;
+	const url = absoluteUrl(`/post/${data.post.slug}`);
 
 	// if we came from /posts, we will use history to go back to preserve
 	// posts pagination
@@ -164,7 +162,7 @@
 
 	<!-- Twitter Meta Tags -->
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content={website} />
+	<meta property="twitter:domain" content={siteOrigin()} />
 	<meta property="twitter:url" content={url} />
 	<meta name="twitter:title" content={data.post.title} />
 	<meta name="twitter:description" content={data.post.preview.text} />

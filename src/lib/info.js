@@ -1,4 +1,10 @@
-// URL of your website
+// Default/canonical origin of the site, used for absolute URLs (og:url,
+// og:image, twitter:domain, feeds, sitemap).
+//
+// Runtime resolution lives in `#lib/site-url.js`: at request time (dev, preview,
+// any SSR) the origin follows the hostname the page was served from; static
+// prerendered HTML uses `paths.origin` from `vite.config.js`, which reads
+// PUBLIC_SITE_URL and falls back to this value.
 export const website = 'https://rcpassos.me';
 
 export const firstName = 'Rafael';
