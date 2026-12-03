@@ -1,5 +1,7 @@
 <script>
-	import { website, name, bio, avatar_avif } from '#lib/info.js';
+	import { name, bio, avatar_avif } from '#lib/info.js';
+	import Seo from '#lib/components/Seo.svelte';
+	import { absoluteUrl } from '#lib/seo.js';
 	import ToC from '#lib/components/ToC.svelte';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
@@ -22,17 +24,16 @@
 	//   static/) is used as-is
 	// - an absolute URL is used as-is
 	// - `false` disables the og/twitter image meta tags entirely
-	const isRemoteUrl = /^(?:https?:)?\/\//i;
-	const ogImage =
+	$: ogImage =
 		data.post.ogImage === false
-			? undefined
-			: data.post.ogImage
-				? isRemoteUrl.test(data.post.ogImage)
-					? data.post.ogImage
-					: `${website}${data.post.ogImage}`
-				: `${website}/og/${data.post.slug}.png`;
+			? ''
+			: absoluteUrl(data.post.ogImage || `/og/${data.post.slug}.png`);
 
-	const url = `${website}/${data.post.slug}`;
+	// the generated cards are always 1200x630; custom overrides are not measured
+	$: isGeneratedOgImage = data.post.ogImage !== false && !data.post.ogImage;
+
+	// posts live under /post/<slug> (the sitemap and rss use the same route)
+	$: url = `/post/${data.post.slug}`;
 
 	// if we came from /posts, we will use history to go back to preserve
 	// posts pagination
@@ -148,30 +149,18 @@
 	});
 </script>
 
-<svelte:head>
-	<title>{data.post.title} - {name}</title>
-	<meta name="description" content={data.post.preview.text} />
-	<meta name="author" content={name} />
-
-	<!-- Facebook Meta Tags -->
-	<meta property="og:url" content={url} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content={data.post.title} />
-	<meta property="og:description" content={data.post.preview.text} />
-	{#if ogImage}
-		<meta property="og:image" content={ogImage} />
-	{/if}
-
-	<!-- Twitter Meta Tags -->
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content={website} />
-	<meta property="twitter:url" content={url} />
-	<meta name="twitter:title" content={data.post.title} />
-	<meta name="twitter:description" content={data.post.preview.text} />
-	{#if ogImage}
-		<meta name="twitter:image" content={ogImage} />
-	{/if}
-</svelte:head>
+<Seo
+	title={`${data.post.title} - ${name}`}
+	description={data.post.preview.text}
+	{url}
+	image={ogImage}
+	imageAlt={data.post.title}
+	imageWidth={isGeneratedOgImage ? 1200 : undefined}
+	imageHeight={isGeneratedOgImage ? 630 : undefined}
+	type="article"
+	publishedTime={data.post.date}
+	modifiedTime={data.post.updated}
+/>
 
 <div class="post-layout">
 	<div class="post-content">

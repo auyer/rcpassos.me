@@ -1,21 +1,18 @@
 <script lang="js">
 	import HomelabGraph from '#lib/components/HomelabGraph.svelte';
 	import Seo from '#lib/components/Seo.svelte';
-	import { website } from '#lib/info.js';
 
 	import homelabPhotoUrl from './homelab.avif?url';
 </script>
 
-<svelte:head>
-	<title>Homelab Docs</title>
-	<meta name="description" content="Interactive visualization of my home lab infrastructure." />
-</svelte:head>
-
 <Seo
 	title="Homelab Docs"
 	description="Interactive visualization of my home lab infrastructure."
-	url={`${website}/home-lab`}
-	image={`${website}/og/pages/home-lab.png`}
+	url="/home-lab"
+	image="/og/pages/home-lab.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt="Home Lab infrastructure graph"
 />
 
 <div class="homelab-page">

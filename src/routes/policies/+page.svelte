@@ -1,13 +1,16 @@
 <script>
+	import Seo from '#lib/components/Seo.svelte';
 </script>
 
-<svelte:head>
-	<title>Privacy Policy and License</title>
-	<meta
-		name="description"
-		content="This page contains the privacy policy for RCPassos.me, and the License for the content offered here for free."
-	/>
-</svelte:head>
+<Seo
+	title="Privacy Policy and License"
+	description="This page contains the privacy policy for RCPassos.me, and the License for the content offered here for free."
+	url="/policies"
+	image="/og/pages/policies.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt="Privacy Policy and License"
+/>
 
 <container class="policies-container">
 	<article class="prose">

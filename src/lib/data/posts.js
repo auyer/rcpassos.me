@@ -5,6 +5,7 @@ import readingTime from 'reading-time/lib/reading-time.js';
 import { readFileSync } from 'node:fs';
 import { marked } from 'marked';
 import { resolveOgImage } from '#lib/og-image-assets.js';
+import { sanitizeDescription } from '#lib/seo.js';
 
 // we require some server-side APIs to parse all metadata
 if (browser) {
@@ -91,8 +92,10 @@ export const posts = Object.entries(globResult)
 
 			preview: {
 				html: preview.toString(),
-				// text-only preview (i.e no html elements), used for SEO
-				text: preview.structuredText ?? preview.toString()
+				// text-only preview (i.e no html elements), used for SEO and the RSS
+				// feed. Markdown keeps hard line breaks; collapse them so the value
+				// stays on one line inside meta tags.
+				text: sanitizeDescription(preview.structuredText ?? preview.toString(), 400)
 			},
 
 			// get estimated reading time for the full post

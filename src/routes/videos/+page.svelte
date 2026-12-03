@@ -1,20 +1,19 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
 	import Seo from '#lib/components/Seo.svelte';
 
 	/** @type {import('./$types').PageData} */
 	export let data;
 </script>
 
-<svelte:head>
-	<title>{name} | Videos</title>
-</svelte:head>
-
 <Seo
 	title={`${name} | Videos`}
 	description="Videos by Rafael Passos."
-	url={`${website}/videos`}
-	image={`${website}/og/pages/videos.png`}
+	url="/videos"
+	image="/og/pages/videos.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt={`${name} | Videos`}
 />
 
 <div class="videos-container">

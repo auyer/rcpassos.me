@@ -1,5 +1,7 @@
 <script>
-	import { website, name, bio, avatar_avif } from '#lib/info.js';
+	import { name, bio, avatar_avif } from '#lib/info.js';
+	import Seo from '#lib/components/Seo.svelte';
+	import { absoluteUrl } from '#lib/seo.js';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import Video from '#lib/components/Video.svelte';
 	import SocialLinks from '#lib/components/SocialLinks.svelte';
@@ -9,9 +11,21 @@
 	/** @type {import('./$types').PageData} */
 	export let data;
 
-	const ogImage = data.video.coverImage ?? '';
+	/**
+	 * Best available preview image: an explicit cover, then the YouTube
+	 * thumbnail for embedded videos, then the generated "videos" card.
+	 * (`maxresdefault` exists for every video currently listed.)
+	 * @param {{ coverImage?: string, youtube?: string }} video
+	 */
+	function videoOgImage(video) {
+		if (video.coverImage) return absoluteUrl(video.coverImage);
+		if (video.youtube) return `https://i.ytimg.com/vi/${video.youtube}/maxresdefault.jpg`;
+		return '/og/pages/videos.png';
+	}
 
-	const url = `${website}/video/${data.video.slug}`;
+	$: ogImage = videoOgImage(data.video);
+
+	$: url = `/video/${data.video.slug}`;
 
 	let canGoBack = false;
 	afterNavigate(({ from }) => {
@@ -31,24 +45,15 @@
 		: '';
 </script>
 
-<svelte:head>
-	<title>{data.video.title} - {name}</title>
-	<meta name="description" content={data.video.description} />
-	<meta name="author" content={name} />
-
-	<meta property="og:url" content={url} />
-	<meta property="og:type" content="website" />
-	<meta property="og:title" content={data.video.title} />
-	<meta property="og:description" content={data.video.description} />
-	<meta property="og:image" content={ogImage} />
-
-	<meta name="twitter:card" content="summary_large_image" />
-	<meta property="twitter:domain" content={website} />
-	<meta property="twitter:url" content={url} />
-	<meta name="twitter:title" content={data.video.title} />
-	<meta name="twitter:description" content={data.video.description} />
-	<meta name="twitter:image" content={ogImage} />
-</svelte:head>
+<Seo
+	title={`${data.video.title} - ${name}`}
+	description={data.video.description}
+	{url}
+	image={ogImage}
+	imageAlt={data.video.title}
+	type="article"
+	publishedTime={data.video.date}
+/>
 
 <div class="video-layout">
 	<div class="video-content">

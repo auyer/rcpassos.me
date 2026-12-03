@@ -15,7 +15,8 @@ const STATIC_PAGES = [
 	{ name: 'research', title: 'Research' },
 	{ name: 'projects', title: 'Projects' },
 	{ name: 'home-lab', title: 'Home Lab' },
-	{ name: 'videos', title: 'Videos' }
+	{ name: 'videos', title: 'Videos' },
+	{ name: 'policies', title: 'Privacy Policy and License' }
 ];
 
 /**

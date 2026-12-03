@@ -1,5 +1,5 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
 	import Seo from '#lib/components/Seo.svelte';
 	import OrcidBadge from '#lib/components/OrcidBadge.svelte';
 	import PaperList from '#lib/components/PaperList.svelte';
@@ -8,15 +8,14 @@
 	export let data;
 </script>
 
-<svelte:head>
-	<title>{name} | Research</title>
-</svelte:head>
-
 <Seo
 	title={`${name} | Research`}
 	description="My academic contributions and research."
-	url={`${website}/research`}
-	image={`${website}/og/pages/research.png`}
+	url="/research"
+	image="/og/pages/research.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt={`${name} | Research`}
 />
 
 <container class="research-container">

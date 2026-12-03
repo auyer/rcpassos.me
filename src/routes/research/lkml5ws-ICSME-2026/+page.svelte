@@ -1,16 +1,23 @@
 <script>
 	import pdfUrl from './lkml5ws-icsme2026-preprint.pdf?url';
 	import BibTeX from '#lib/components/BibTeX.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import { papers } from '#lib/data/research.js';
 
 	const paper = papers.find((p) => p.url === 'research/lkml5ws-ICSME-2026');
 </script>
 
-<svelte:head>
-	<title
-		>Research | LKML5Ws: The What, When, Who, Where, and Why in the Linux Kernel Mailing Lists</title
-	>
-</svelte:head>
+<Seo
+	title="Research | LKML5Ws: The What, When, Who, Where, and Why in the Linux Kernel Mailing Lists"
+	description="Paper published at IEEE ICSME 2026 (Tool Demonstration and Data Showcase Track): the LKML5Ws dataset of Linux Kernel mailing list activity."
+	url="/research/lkml5ws-ICSME-2026"
+	image="/og/pages/research.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt="LKML5Ws: the Linux Kernel Mailing Lists dataset"
+	type="article"
+	publishedTime="2026"
+/>
 
 <div class="research-article">
 	<article class="prose">

@@ -1,5 +1,5 @@
 <script>
-	import { name, website } from '#lib/info.js';
+	import { name } from '#lib/info.js';
 	import Seo from '#lib/components/Seo.svelte';
 	import ArrowLeftIcon from '#lib/components/ArrowLeftIcon.svelte';
 	import ArrowRightIcon from '#lib/components/ArrowRightIcon.svelte';
@@ -9,17 +9,18 @@
 
 	$: isFirstPage = data.page === 1;
 	$: hasNextPage = data.posts[data.posts.length - 1]?.previous;
+	// each paginated page canonicalizes to itself instead of page 1
+	$: url = data.page > 1 ? `/posts/${data.page}` : '/posts';
 </script>
-
-<svelte:head>
-	<title>{name} | Posts</title>
-</svelte:head>
 
 <Seo
 	title={`${name} | Posts`}
 	description="Blog posts by Rafael Passos."
-	url={`${website}/posts`}
-	image={`${website}/og/pages/posts.png`}
+	{url}
+	image="/og/pages/posts.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt={`${name} | Posts`}
 />
 
 <container class="posts-container">

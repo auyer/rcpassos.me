@@ -145,7 +145,17 @@
 
 	import WALItems from '#lib/components/KV/WALItems.svelte';
 	import KVPanel from '#lib/components/KV/KVPanel.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 </script>
+
+<Seo
+	title="MemoryKV playground"
+	description="Control panel and live write-ahead-log feed for MemoryKV, an in-memory key/value database written in Rust."
+	url="/projects/kv"
+	image="/og/pages/projects.png"
+	imageAlt="MemoryKV playground"
+	noindex
+/>
 
 <div class="kv-page">
 	<details class="kv-accordion">

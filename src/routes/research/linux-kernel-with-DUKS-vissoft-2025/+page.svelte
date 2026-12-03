@@ -1,14 +1,23 @@
 <script>
 	import pdfUrl from './linux-kernel-with-duks-preprint.pdf?url';
 	import BibTeX from '#lib/components/BibTeX.svelte';
+	import Seo from '#lib/components/Seo.svelte';
 	import { papers } from '#lib/data/research.js';
 
 	const paper = papers.find((p) => p.url === 'research/linux-kernel-with-DUKS-vissoft-2025');
 </script>
 
-<svelte:head>
-	<title>Research | Streamlining Analyses on the Linux Kernel with DUKS</title>
-</svelte:head>
+<Seo
+	title="Research | Streamlining Analyses on the Linux Kernel with DUKS"
+	description="Paper published at IEEE VISSOFT 2025: DUKS, a framework for visualizations and data analyses of the Linux kernel."
+	url="/research/linux-kernel-with-DUKS-vissoft-2025"
+	image="/og/pages/research.png"
+	imageWidth={1200}
+	imageHeight={630}
+	imageAlt="Streamlining Analyses on the Linux Kernel with DUKS"
+	type="article"
+	publishedTime="2025"
+/>
 
 <div class="research-article">
 	<article class="prose">
