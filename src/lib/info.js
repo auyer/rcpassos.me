@@ -22,7 +22,7 @@ export const bio_splitted = bio.split(/\n/).map((line) => line.replace(/\.$/, ''
 // but you can replace with just your username.
 export const github = 'auyer';
 export const linkedin = 'passosRafael';
-export const debian = 'https://salsa.debian.org/rcpassos';
+export const debian = 'https://nm.debian.org/person/rcpassos/';
 export const gitlab = 'https://gitlab.com/auyer/';
 export const mastodon = 'https://mastodon.social/@auyer';
 export const stackoverflow = '5621569/auyer?tab=profile';
